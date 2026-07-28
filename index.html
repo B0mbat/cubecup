@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cube Cup 2026</title>
+    <style>
+        :root {
+            --bg-color: #e2e8f0;
+            --surface-color: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-color: #0284c7;
+            --accent-hover: #0369a1;
+            --border-color: #cbd5e1;
+            --shadow-3d: #94a3b8;
+            --shadow-3d-dark: #64748b;
+            --overlay-bg: rgba(226, 232, 240, 0.7);
+            --badge-bg: #ffffff;
+            --inset-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0b1120;
+            --surface-color: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #7dd3fc;
+            --border-color: #334155;
+            --shadow-3d: #020617;
+            --shadow-3d-dark: #000000;
+            --overlay-bg: rgba(11, 17, 32, 0.75);
+            --badge-bg: #1e293b;
+            --inset-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-top: none;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 8px 0 var(--shadow-3d);
+            margin-bottom: 10px;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-logo {
+            max-width: 350px;
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0px 6px 0px var(--shadow-3d)); 
+        }
+
+        .header-actions {
+            position: absolute;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #ffffff;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+            position: relative;
+            user-select: none;
+            border: 2px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .discord-btn {
+            background-color: #5865F2;
+            box-shadow: 0 5px 0 #3b42a1, 0 8px 10px rgba(0,0,0,0.15);
+        }
+
+        .discord-btn:hover {
+            background-color: #6975f3;
+        }
+
+        .discord-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #3b42a1, 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .twitch-btn {
+            background-color: #9146FF;
+            box-shadow: 0 5px 0 #642bbd, 0 8px 10px rgba(0,0,0,0.15);
+        }
+
+        .twitch-btn:hover {
+            background-color: #9f5cff;
+        }
+
+        .twitch-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #642bbd, 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .youtube-btn {
+            background-color: #FF0000;
+            box-shadow: 0 5px 0 #b30000, 0 8px 10px rgba(0,0,0,0.15);
+        }
+
+        .youtube-btn:hover {
+            background-color: #ff1a1a;
+        }
+
+        .youtube-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 #b30000, 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #theme-toggle {
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 0 var(--shadow-3d), 0 8px 10px rgba(0,0,0,0.15);
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+            position: relative;
+            user-select: none;
+        }
+
+        #theme-toggle:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        #theme-toggle:active {
+            transform: translateY(5px);
+            box-shadow: 0 0px 0 var(--shadow-3d), 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--border-color);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 0 var(--shadow-3d);
+        }
+
+        .board-wrapper {
+            position: relative;
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 10px 0 var(--shadow-3d), 0 15px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 60px;
+            overflow: hidden;
+            min-height: 300px;
+            transform: perspective(1000px) rotateX(1deg);
+        }
+
+        .board-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .match-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-color);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 24px;
+            box-shadow: 0 5px 0 var(--shadow-3d);
+            transition: transform 0.15 ease, box-shadow 0.15s ease;
+        }
+
+        .match-row:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 var(--shadow-3d);
+        }
+
+        .team {
+            flex: 1;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .team.right {
+            text-align: right;
+        }
+
+        .score-box {
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            text-align: center;
+            min-width: 100px;
+            box-shadow: var(--inset-shadow);
+        }
+
+        .match-row.pending {
+            opacity: 0.6;
+            box-shadow: 0 3px 0 var(--shadow-3d);
+        }
+
+        .board-overlay {
+            position: absolute;
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: var(--overlay-bg);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .overlay-badge {
+            background-color: var(--badge-bg);
+            color: var(--text-primary);
+            border: 3px solid var(--border-color);
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 16px;
+            box-shadow: 0 10px 0 var(--shadow-3d-dark), 0 15px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            letter-spacing: 0.5px;
+            transform: scale(1.05);
+        }
+
+        .overlay-badge span {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 6px;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .team-card {
+            background-color: var(--surface-color);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 0 var(--shadow-3d), 0 10px 15px rgba(0,0,0,0.1);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 var(--shadow-3d), 0 15px 20px rgba(0,0,0,0.15);
+            border-color: var(--accent-hover);
+        }
+
+        .team-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .team-icon {
+            width: 14px;
+            height: 14px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            margin-right: 12px;
+            box-shadow: 0 3px 0 var(--shadow-3d);
+        }
+
+        .team-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .team-members {
+            list-style: none;
+        }
+
+        .team-members li {
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 3px 0 var(--shadow-3d);
+            display: flex;
+            align-items: center;
+        }
+
+        .team-members li::before {
+            content: '•';
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-size: 1.5rem;
+            line-height: 0.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            background-color: var(--surface-color);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-top: 3px solid var(--border-color);
+            box-shadow: 0 -6px 0 var(--shadow-3d);
+        }
+
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+            .header-actions {
+                position: static;
+                flex-direction: column;
+                width: 100%;
+            }
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="cubecuplogo.png" alt="Cube Cup 2026" class="main-logo">
+        </div>
+        <div class="header-actions">
+            <div class="social-links">
+                <a href="https://discord.gg/TVT82FhQmK" target="_blank" class="social-btn discord-btn">Discord</a>
+                <a href="https://www.twitch.tv/thecubecup" target="_blank" class="social-btn twitch-btn">Twitch</a>
+                <a href="https://www.youtube.com/@thecubecup" target="_blank" class="social-btn youtube-btn">YouTube</a>
+            </div>
+            <button id="theme-toggle" aria-label="Toggle Dark/Light Mode">
+                <img id="theme-icon" src="moon-icon.png" alt="Theme Icon" style="width: 18px; height: 18px;"> 
+                <span id="theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="section-header">
+            <h2>Tournament Status</h2>
+        </div>
+        
+        <div class="board-wrapper">
+            <div class="board-content">
+                
+                <div class="match-row">
+                    <span class="team">Team 1</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 2</span>
+                </div>
+
+                <div class="match-row">
+                    <span class="team">Team 3</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 4</span>
+                </div>
+
+                <div class="match-row">
+                    <span class="team">Team 5</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 6</span>
+                </div>
+
+                <div class="match-row">
+                    <span class="team">Team 7</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 8</span>
+                </div>
+
+                <div class="match-row">
+                    <span class="team">Team 9</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 10</span>
+                </div>
+
+                <div class="match-row">
+                    <span class="team">Team 11</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 12</span>
+                </div>
+
+                <div class="match-row">
+                    <span class="team">Team 13</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 14</span>
+                </div>
+
+                <div class="match-row">
+                    <span class="team">Team 15</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 16</span>
+                </div>
+
+                <div class="match-row">
+                    <span class="team">Team 17</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 18</span>
+                </div>
+
+                <div class="match-row">
+                    <span class="team">Team 19</span>
+                    <div class="score-box">0 - 0</div>
+                    <span class="team right">Team 20</span>
+                </div>
+
+                <div class="match-row pending">
+                    <span class="team">Next Round</span>
+                    <div class="score-box">vs</div>
+                    <span class="team right">Next Round</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h2>Teams</h2>
+        </div>
+        
+        <div class="teams-grid">
+            
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 1</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 2</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 3</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 4</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 5</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 6</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 7</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 8</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 9</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 10</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 11</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 12</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 13</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 14</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 15</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 16</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 17</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 18</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 19</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+
+            <div class="team-card">
+                <div class="team-header">
+                    <div class="team-icon"></div>
+                    <div class="team-name">Team 20</div>
+                </div>
+                <ul class="team-members">
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                    <li>Player ?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>This website was created with the help of AI.</p>
+    </footer>
+
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const themeText = document.getElementById('theme-text');
+        const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            if (theme === 'dark') {
+                themeIcon.src = 'sun-icon.png'; 
+                themeText.textContent = 'Light Mode';
+            } else {
+                themeIcon.src = 'moon-icon.png'; 
+                themeText.textContent = 'Dark Mode';
+            }
+        }
+
+        let currentTheme = prefersDarkScheme.matches ? 'dark' : 'light';
+        applyTheme(currentTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(currentTheme);
+        });
+
+        prefersDarkScheme.addEventListener('change', (e) => {
+            currentTheme = e.matches ? 'dark' : 'light';
+            applyTheme(currentTheme);
+        });
+    </script>
+</body>
+</html>
